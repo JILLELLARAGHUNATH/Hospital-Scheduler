@@ -1,44 +1,99 @@
-Hospital Appointment Scheduler 📅
-This project implements the frontend scheduling interface as required by the PearlThoughts Frontend Developer Challenge.
+# Hospital Appointment Scheduler
 
-🎯 Challenge Goal
-To build a robust and performant interface for viewing doctor appointments, demonstrating mastery of modern frontend architecture, state management, and calendar rendering.
+A frontend demonstration of a hospital appointment calendar built with Next.js, React, TypeScript, and Tailwind CSS. It presents sample doctor schedules in day and week views.
 
-⚙️ Technical Stack
-Framework: Next.js 14
+> **Demo scope:** The repository currently uses in-memory mock data. It is a frontend scheduling prototype, not a production appointment or patient-record system. Changes are not persisted to a backend database.
 
-Language: TypeScript
+## Features
 
-Styling: Tailwind CSS
+- Landing page with a link to the schedule.
+- Doctor selection and doctor-specific appointment filtering.
+- Day view and Monday-to-Sunday week view.
+- Appointment cards with patient, doctor, time, and appointment-type information.
+- Colour-coded appointment categories (checkup, consultation, follow-up, and procedure).
+- Sample doctor, patient, and appointment data for development.
 
-Logic/State: React Hooks (Headless Component Pattern)
+## Technology stack
 
-Date Utilities: date-fns
+- Next.js 14
+- React 18
+- TypeScript
+- Tailwind CSS
+- date-fns for date and week calculations
+- React Hooks for view state and appointment selection
 
-✨ Key Features Implemented
-Clean Architecture: Clear separation between Service Layer (data access) and Headless Hooks (business logic).
+## Run locally
 
-Role-Based Filtering: Dropdown selection to filter schedules by Doctor.
+### Prerequisites
 
-Day View Calendar: Stable rendering of appointments aligned by time slots (8:00 AM – 6:00 PM).
+- Node.js 18 or newer
+- npm
 
-Week View Calendar: Fully functional 7-day grid displaying appointments across the full date range.
+### Install and start
 
-Visual Design: Color-coding for appointment types (Checkup, Consultation, Procedure, Follow-up).
-
-🚀 Getting Started
-Follow these steps to run the application locally:
-
-Clone the Repository: (Or navigate to the working directory).
-
-Install Dependencies:
-
-Bash
-
+```bash
+git clone https://github.com/JILLELLARAGHUNATH/Hospital-Scheduler.git
+cd Hospital-Scheduler
 npm install
-Run Development Server:
-
-Bash
-
 npm run dev
-View App: Open your browser and navigate to http://localhost:3000/schedule.
+```
+
+Open http://localhost:3000. The home page links to the schedule at http://localhost:3000/schedule.
+
+## Available scripts
+
+```bash
+npm run dev
+npm run build
+npm run start
+npm run type-check
+```
+
+- `dev`: starts the Next.js development server.
+- `build`: creates the production build.
+- `start`: serves the production build (run `npm run build` first).
+- `type-check`: runs the TypeScript compiler without emitting files.
+
+## Project structure
+
+```text
+Hospital-Scheduler/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   ├── globals.css
+│   └── schedule/
+│       └── page.tsx
+├── components/
+│   ├── AppointmentCard.tsx
+│   ├── DayView.tsx
+│   ├── DoctorSelector.tsx
+│   ├── ScheduleView.tsx
+│   └── WeekView.tsx
+├── data/
+│   └── mockData.ts
+├── hooks/
+│   └── useAppointments.ts
+├── services/
+│   └── appointmentService.ts
+├── types/
+│   └── index.ts
+├── package.json
+└── tsconfig.json
+```
+
+## How the application is organised
+
+- **App Router pages:** `app/page.tsx` provides the landing page and `app/schedule/page.tsx` renders the schedule.
+- **Components:** calendar views, doctor selection, and appointment cards are separated into reusable React components.
+- **Hook:** `useAppointments` coordinates the selected doctor, date, view mode, loading state, and appointment list.
+- **Service:** `appointmentService` reads the supplied mock data and provides doctor and appointment lookup methods.
+- **Types:** `types/index.ts` defines doctor, patient, appointment, status, and calendar-view models.
+
+## Data and privacy
+
+The sample dataset in `data/mockData.ts` is intended for local demonstration. Do not add real patient names, contact details, medical information, or appointment records to this public repository. A production system would need authenticated access, server-side authorization, secure persistence, audit logging, and appropriate privacy safeguards.
+
+## License
+
+No license file is currently included. Add a license before granting permission for reuse or redistribution.
